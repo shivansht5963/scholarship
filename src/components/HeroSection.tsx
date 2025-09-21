@@ -150,16 +150,14 @@ const FloatingElement = styled(Box)(({ theme }) => ({
 }));
 
 const TechnothonLink = styled(Link)(() => ({
-  color: '#FFFFFF',
+  color: '#000000',
   textDecoration: 'none',
   fontWeight: 700,
   position: 'relative',
   transition: 'all 0.3s ease',
-  textShadow: '2px 2px 4px rgba(0, 0, 0, 0.3)',
   '&:hover': {
-    color: '#FFFFFF',
-    transform: 'translateY(-1px)',
-    textShadow: '3px 3px 6px rgba(0, 0, 0, 0.4)'
+    color: '#000000',
+    transform: 'translateY(-1px)'
   },
   '&::after': {
     content: '""',
@@ -168,7 +166,7 @@ const TechnothonLink = styled(Link)(() => ({
     left: 0,
     width: '100%',
     height: '2px',
-    background: '#FFFFFF',
+    background: '#000000',
     transform: 'scaleX(0)',
     transformOrigin: 'right',
     transition: 'transform 0.3s ease'
@@ -239,13 +237,26 @@ const HeroSection: React.FC = () => {
             variant="h1" 
             sx={{ 
               mb: 1,
-              color: '#FFFFFF',
+              background: 'linear-gradient(135deg, #FFFFFF 0%, #E8E8E8 50%, #FFFFFF 100%)',
+              backgroundClip: 'text',
+              WebkitBackgroundClip: 'text',
+              WebkitTextFillColor: 'transparent',
               textShadow: '2px 2px 4px rgba(0, 0, 0, 0.5)',
               fontSize: { xs: '4rem', md: '5rem', lg: '6rem' },
               fontWeight: 800,
               letterSpacing: '2px',
               lineHeight: 0.9,
-              fontFamily: '"Arial", sans-serif'
+              fontFamily: '"Arial", sans-serif',
+              cursor: 'pointer',
+              transition: 'all 0.3s ease',
+              '&:hover': {
+                background: 'linear-gradient(135deg, #FFD700 0%, #FFF700 50%, #FFD700 100%)',
+                backgroundClip: 'text',
+                WebkitBackgroundClip: 'text',
+                WebkitTextFillColor: 'transparent',
+                transform: 'scale(1.05)',
+                filter: 'drop-shadow(0 0 20px rgba(255, 215, 0, 0.5))'
+              }
             }}
           >
             Elevate
@@ -267,21 +278,22 @@ const HeroSection: React.FC = () => {
               fontFamily: '"Inter", sans-serif'
             }}
           >
-            Built for{' '}
+            Developing for{' '}
             <Box
               component="span"
               sx={{
-                background: 'linear-gradient(45deg, #FFD700, #FFF700)',
+                background: 'linear-gradient(135deg, #5DADE2, #3498DB)',
                 padding: '4px 12px',
                 borderRadius: '8px',
-                border: '2px solid rgba(255, 215, 0, 0.5)',
-                boxShadow: '0 4px 12px rgba(255, 215, 0, 0.3)',
+                border: '2px solid rgba(93, 173, 226, 0.5)',
+                boxShadow: '0 4px 12px rgba(93, 173, 226, 0.3)',
                 display: 'inline-block',
                 transform: 'translateY(-2px)',
                 transition: 'all 0.3s ease',
                 '&:hover': {
                   transform: 'translateY(-4px)',
-                  boxShadow: '0 6px 16px rgba(255, 215, 0, 0.4)',
+                  boxShadow: '0 6px 16px rgba(93, 173, 226, 0.4)',
+                  background: 'linear-gradient(135deg, #3498DB, #5DADE2)'
                 }
               }}
             >
@@ -293,7 +305,12 @@ const HeroSection: React.FC = () => {
                 sx={{
                   fontSize: { xs: '1.1rem', md: '1.3rem' },
                   fontWeight: 700,
-                  textTransform: 'uppercase'
+                  textTransform: 'uppercase',
+                  color: '#000000 !important',
+                  textShadow: 'none',
+                  '&:hover': {
+                    color: '#000000 !important'
+                  }
                 }}
               >
                 VES Technothon

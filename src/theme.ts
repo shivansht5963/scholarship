@@ -103,8 +103,7 @@ const theme = createTheme({
         root: {
           borderRadius: '16px',
           backdropFilter: 'blur(20px)',
-          border: '1px solid rgba(93, 173, 226, 0.15)',
-          background: 'rgba(93, 173, 226, 0.05)'
+          border: '1px solid rgba(255, 215, 0, 0.2)'
         }
       }
     },

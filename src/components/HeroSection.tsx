@@ -5,10 +5,9 @@ import { styled } from '@mui/material/styles';
 const HeroContainer = styled(Box)(({ theme }) => ({
   minHeight: '100vh',
   background: `linear-gradient(135deg, 
-    ${theme.palette.background.default} 0%, 
-    rgba(26, 35, 50, 0.95) 30%,
-    rgba(15, 20, 25, 0.98) 70%,
-    ${theme.palette.background.default} 100%
+    rgba(0, 0, 0, 0.95) 0%, 
+    rgba(20, 20, 20, 0.9) 50%, 
+    rgba(0, 0, 0, 0.95) 100%
   )`,
   display: 'flex',
   alignItems: 'center',
@@ -21,22 +20,21 @@ const HeroContainer = styled(Box)(({ theme }) => ({
     left: 0,
     right: 0,
     bottom: 0,
-    backgroundImage: `url('https://images.unsplash.com/photo-1580398828792-09bcf359539f?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NTAwNDR8MHwxfHNlYXJjaHw0fHxhYnN0cmFjdCUyMGdlb21ldHJpYyUyMHBhdHRlcm4lMjB0ZWNobm9sb2d5fGVufDB8MHx8Ymx1ZXwxNzU4NDcwMjQ5fDA&ixlib=rb-4.1.0&q=85')`,
-    backgroundSize: 'cover',
-    backgroundPosition: 'center',
-    opacity: 0.03,
+    background: `radial-gradient(circle at 20% 80%, rgba(255, 215, 0, 0.08) 0%, transparent 70%),
+                 radial-gradient(circle at 80% 20%, rgba(93, 173, 226, 0.05) 0%, transparent 70%),
+                 radial-gradient(circle at 50% 50%, rgba(255, 215, 0, 0.03) 0%, transparent 80%)`,
     zIndex: 1
   },
   '&::after': {
     content: '""',
     position: 'absolute',
-    top: '10%',
-    right: '15%',
-    width: '300px',
-    height: '300px',
-    background: `radial-gradient(circle, ${theme.palette.primary.main}15 0%, transparent 70%)`,
+    top: '20%',
+    right: '10%',
+    width: '200px',
+    height: '200px',
+    background: 'rgba(255, 215, 0, 0.1)',
     borderRadius: '50%',
-    filter: 'blur(80px)',
+    filter: 'blur(100px)',
     zIndex: 1
   }
 }));
@@ -49,16 +47,16 @@ const HeroContent = styled(Container)(() => ({
 
 const ModernGlassCard = styled(Box)(({ theme }) => ({
   background: `linear-gradient(135deg, 
-    rgba(93, 173, 226, 0.08) 0%, 
-    rgba(26, 35, 50, 0.12) 50%,
-    rgba(52, 73, 94, 0.08) 100%
+    rgba(255, 215, 0, 0.08) 0%, 
+    rgba(255, 255, 255, 0.05) 50%,
+    rgba(255, 215, 0, 0.06) 100%
   )`,
   backdropFilter: 'blur(24px)',
   borderRadius: '32px',
-  border: `1px solid rgba(93, 173, 226, 0.15)`,
+  border: `1px solid rgba(255, 215, 0, 0.2)`,
   padding: '64px 48px',
   boxShadow: `
-    0 25px 50px rgba(0, 0, 0, 0.25),
+    0 25px 50px rgba(0, 0, 0, 0.3),
     inset 0 1px 0 rgba(255, 255, 255, 0.1)
   `,
   position: 'relative',
@@ -70,7 +68,7 @@ const ModernGlassCard = styled(Box)(({ theme }) => ({
     right: 0,
     bottom: 0,
     background: `linear-gradient(135deg, 
-      rgba(93, 173, 226, 0.05) 0%, 
+      rgba(255, 215, 0, 0.1) 0%, 
       transparent 50%
     )`,
     borderRadius: '32px',
@@ -80,11 +78,11 @@ const ModernGlassCard = styled(Box)(({ theme }) => ({
 
 const StatusBadge = styled(Chip)(({ theme }) => ({
   background: `linear-gradient(45deg, 
-    rgba(93, 173, 226, 0.15), 
-    rgba(52, 152, 219, 0.15)
+    rgba(255, 215, 0, 0.2), 
+    rgba(255, 247, 0, 0.2)
   )`,
-  border: `1px solid rgba(93, 173, 226, 0.3)`,
-  color: theme.palette.primary.main,
+  border: `1px solid rgba(255, 215, 0, 0.5)`,
+  color: '#FFD700',
   fontWeight: 600,
   fontSize: '0.9rem',
   padding: '4px 8px',
@@ -94,10 +92,10 @@ const StatusBadge = styled(Chip)(({ theme }) => ({
   },
   '&:hover': {
     background: `linear-gradient(45deg, 
-      rgba(93, 173, 226, 0.2), 
-      rgba(52, 152, 219, 0.2)
+      rgba(255, 215, 0, 0.3), 
+      rgba(255, 247, 0, 0.3)
     )`,
-    borderColor: `rgba(93, 173, 226, 0.4)`
+    borderColor: `rgba(255, 215, 0, 0.7)`
   }
 }));
 
@@ -105,10 +103,10 @@ const FloatingElement = styled(Box)(({ theme }) => ({
   position: 'absolute',
   borderRadius: '20px',
   background: `linear-gradient(45deg, 
-    rgba(93, 173, 226, 0.1), 
-    rgba(52, 152, 219, 0.08)
+    rgba(255, 215, 0, 0.1), 
+    rgba(255, 247, 0, 0.08)
   )`,
-  border: `1px solid rgba(93, 173, 226, 0.15)`,
+  border: `1px solid rgba(255, 215, 0, 0.15)`,
   backdropFilter: 'blur(10px)',
   zIndex: 0,
   '&.element-1': {
@@ -126,7 +124,12 @@ const FloatingElement = styled(Box)(({ theme }) => ({
     height: '80px',
     borderRadius: '50%',
     transform: 'rotate(-10deg)',
-    animation: 'float 8s ease-in-out infinite reverse'
+    animation: 'float 8s ease-in-out infinite reverse',
+    background: `linear-gradient(45deg, 
+      rgba(93, 173, 226, 0.1), 
+      rgba(52, 152, 219, 0.08)
+    )`,
+    border: `1px solid rgba(93, 173, 226, 0.15)`
   },
   '&.element-3': {
     top: '60%',
@@ -146,15 +149,17 @@ const FloatingElement = styled(Box)(({ theme }) => ({
   }
 }));
 
-const TechnothonLink = styled(Link)(({ theme }) => ({
-  color: theme.palette.text.primary,
+const TechnothonLink = styled(Link)(() => ({
+  color: '#FFFFFF',
   textDecoration: 'none',
   fontWeight: 700,
   position: 'relative',
   transition: 'all 0.3s ease',
+  textShadow: '2px 2px 4px rgba(0, 0, 0, 0.3)',
   '&:hover': {
-    color: theme.palette.primary.main,
-    transform: 'translateY(-1px)'
+    color: '#FFFFFF',
+    transform: 'translateY(-1px)',
+    textShadow: '3px 3px 6px rgba(0, 0, 0, 0.4)'
   },
   '&::after': {
     content: '""',
@@ -163,7 +168,7 @@ const TechnothonLink = styled(Link)(({ theme }) => ({
     left: 0,
     width: '100%',
     height: '2px',
-    background: theme.palette.primary.main,
+    background: '#FFFFFF',
     transform: 'scaleX(0)',
     transformOrigin: 'right',
     transition: 'transform 0.3s ease'
@@ -177,36 +182,29 @@ const TechnothonLink = styled(Link)(({ theme }) => ({
 const ModernButton = styled(Button)(({ theme }) => ({
   borderRadius: '16px',
   padding: '16px 32px',
-  fontSize: '1.1rem',
-  fontWeight: 600,
+  fontSize: '1.2rem',
+  fontWeight: 700,
   textTransform: 'none',
   minWidth: '200px',
   transition: 'all 0.3s ease',
   '&.primary': {
-    background: `linear-gradient(135deg, 
-      ${theme.palette.primary.main} 0%, 
-      ${theme.palette.primary.dark} 100%
-    )`,
-    color: theme.palette.primary.contrastText,
-    border: `1px solid ${theme.palette.primary.main}`,
+    background: 'rgba(255, 255, 255, 0.1)',
+    color: '#FFFFFF',
+    border: '2px solid rgba(255, 255, 255, 0.2)',
     '&:hover': {
-      background: `linear-gradient(135deg, 
-        ${theme.palette.primary.dark} 0%, 
-        ${theme.palette.primary.main} 100%
-      )`,
-      transform: 'translateY(-2px)',
-      boxShadow: `0 12px 24px rgba(93, 173, 226, 0.3)`
+      background: 'rgba(255, 255, 255, 0.15)',
+      transform: 'translateY(-3px)',
+      boxShadow: '0 15px 35px rgba(0, 0, 0, 0.4)'
     }
   },
   '&.secondary': {
-    background: 'rgba(93, 173, 226, 0.1)',
-    color: theme.palette.primary.main,
-    border: `2px solid rgba(93, 173, 226, 0.3)`,
+    background: 'transparent',
+    color: '#FFFFFF',
+    border: '2px solid rgba(255, 255, 255, 0.3)',
     '&:hover': {
-      background: 'rgba(93, 173, 226, 0.15)',
-      borderColor: `rgba(93, 173, 226, 0.5)`,
-      transform: 'translateY(-2px)',
-      boxShadow: `0 8px 16px rgba(93, 173, 226, 0.2)`
+      borderColor: 'rgba(255, 255, 255, 0.5)',
+      backgroundColor: 'rgba(255, 255, 255, 0.05)',
+      transform: 'translateY(-3px)'
     }
   }
 }));
@@ -241,20 +239,13 @@ const HeroSection: React.FC = () => {
             variant="h1" 
             sx={{ 
               mb: 1,
-              background: `linear-gradient(135deg, 
-                ${theme => theme.palette.text.primary} 0%, 
-                ${theme => theme.palette.primary.main} 50%,
-                ${theme => theme.palette.text.primary} 100%
-              )`,
-              backgroundClip: 'text',
-              WebkitBackgroundClip: 'text',
-              WebkitTextFillColor: 'transparent',
-              fontSize: { xs: '3.5rem', md: '4.5rem', lg: '5.5rem' },
+              color: '#FFFFFF',
+              textShadow: '2px 2px 4px rgba(0, 0, 0, 0.5)',
+              fontSize: { xs: '4rem', md: '5rem', lg: '6rem' },
               fontWeight: 800,
-              letterSpacing: '1px',
+              letterSpacing: '2px',
               lineHeight: 0.9,
-              fontFamily: '"Space Grotesk", sans-serif',
-              textShadow: '0 4px 8px rgba(0, 0, 0, 0.3)'
+              fontFamily: '"Arial", sans-serif'
             }}
           >
             Elevate
@@ -280,23 +271,17 @@ const HeroSection: React.FC = () => {
             <Box
               component="span"
               sx={{
-                background: `linear-gradient(135deg, 
-                  rgba(93, 173, 226, 0.15), 
-                  rgba(52, 152, 219, 0.15)
-                )`,
-                padding: '6px 16px',
-                borderRadius: '12px',
-                border: `1px solid rgba(93, 173, 226, 0.3)`,
-                backdropFilter: 'blur(10px)',
+                background: 'linear-gradient(45deg, #FFD700, #FFF700)',
+                padding: '4px 12px',
+                borderRadius: '8px',
+                border: '2px solid rgba(255, 215, 0, 0.5)',
+                boxShadow: '0 4px 12px rgba(255, 215, 0, 0.3)',
                 display: 'inline-block',
+                transform: 'translateY(-2px)',
                 transition: 'all 0.3s ease',
                 '&:hover': {
-                  transform: 'translateY(-2px)',
-                  background: `linear-gradient(135deg, 
-                    rgba(93, 173, 226, 0.2), 
-                    rgba(52, 152, 219, 0.2)
-                  )`,
-                  borderColor: `rgba(93, 173, 226, 0.4)`
+                  transform: 'translateY(-4px)',
+                  boxShadow: '0 6px 16px rgba(255, 215, 0, 0.4)',
                 }
               }}
             >
@@ -373,7 +358,7 @@ const HeroSection: React.FC = () => {
             sx={{ 
               mt: 6,
               pt: 4,
-              borderTop: `1px solid rgba(93, 173, 226, 0.15)`,
+              borderTop: '1px solid rgba(255, 255, 255, 0.1)',
               textAlign: 'center'
             }}
           >

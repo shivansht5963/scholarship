@@ -5,6 +5,7 @@ import HeroSection from './HeroSection';
 import AboutSection from './AboutSection';
 import FeaturesSection from './FeaturesSection';
 import BlockchainSection from './BlockchainSection';
+import MachineLearningSection from './MachineLearningSection';
 import CTASection from './CTASection';
 import Footer from './Footer';
 
@@ -16,6 +17,7 @@ const LandingPage: React.FC = () => {
       <AboutSection />
       <FeaturesSection />
       <BlockchainSection />
+      <MachineLearningSection />
       <CTASection />
       <Footer />
     </Box>

@@ -93,7 +93,8 @@ const theme = createTheme({
           borderRadius: '12px',
           textTransform: 'none',
           fontWeight: 600,
-          padding: '12px 24px'
+          padding: '12px 24px',
+          transition: 'all 0.3s ease'
         }
       }
     },
@@ -102,7 +103,16 @@ const theme = createTheme({
         root: {
           borderRadius: '16px',
           backdropFilter: 'blur(20px)',
-          border: '1px solid rgba(93, 173, 226, 0.2)'
+          border: '1px solid rgba(93, 173, 226, 0.15)',
+          background: 'rgba(93, 173, 226, 0.05)'
+        }
+      }
+    },
+    MuiChip: {
+      styleOverrides: {
+        root: {
+          borderRadius: '12px',
+          backdropFilter: 'blur(10px)'
         }
       }
     }

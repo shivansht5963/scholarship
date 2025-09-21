@@ -3,10 +3,10 @@ import { AppBar, Toolbar, Typography, Button, Box, Stack } from '@mui/material';
 import { styled } from '@mui/material/styles';
 
 const StyledAppBar = styled(AppBar)(({ theme }) => ({
-  backgroundColor: 'rgba(0, 0, 0, 0.9)',
-  backdropFilter: 'blur(20px)',
-  borderBottom: '1px solid rgba(255, 215, 0, 0.2)',
-  boxShadow: 'none'
+  backgroundColor: 'rgba(15, 20, 25, 0.95)',
+  backdropFilter: 'blur(24px)',
+  borderBottom: `1px solid rgba(93, 173, 226, 0.15)`,
+  boxShadow: '0 4px 20px rgba(0, 0, 0, 0.1)'
 }));
 
 const Logo = styled('img')({
@@ -41,11 +41,24 @@ const Header: React.FC = () => {
             variant="contained" 
             color="primary"
             sx={{ 
-              background: 'linear-gradient(45deg, #FFD700, #FFF700)',
-              color: 'black',
+              background: `linear-gradient(135deg, 
+                ${theme => theme.palette.primary.main} 0%, 
+                ${theme => theme.palette.primary.dark} 100%
+              )`,
+              color: 'white',
+              borderRadius: '12px',
+              px: 3,
+              py: 1.5,
+              fontWeight: 600,
               '&:hover': {
-                background: 'linear-gradient(45deg, #FFF700, #FFD700)'
-              }
+                background: `linear-gradient(135deg, 
+                  ${theme => theme.palette.primary.dark} 0%, 
+                  ${theme => theme.palette.primary.main} 100%
+                )`,
+                transform: 'translateY(-1px)',
+                boxShadow: `0 8px 16px rgba(93, 173, 226, 0.3)`
+              },
+              transition: 'all 0.3s ease'
             }}
           >
             Get Started
